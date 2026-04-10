@@ -1,0 +1,9 @@
+model_list:
+  - model_name: gemini-2.5-flash-anthropic
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GEMINI_API_KEY
+
+litellm_settings:
+  drop_params: true
+  set_verbose: true

@@ -1,0 +1,13 @@
+services:
+  litellm:
+    image: litellm/litellm:v1.82.3-stable.patch.4
+    container_name: litellm-gemini-anthropic
+    env_file:
+      - .env
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    entrypoint: ["litellm"]
+    command: ["--config", "/app/config.yaml", "--host", "0.0.0.0", "--port", "4000"]
+    restart: unless-stopped
